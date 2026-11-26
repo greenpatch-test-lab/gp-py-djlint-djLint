@@ -5,6 +5,8 @@ description: "Usa djLint en tu editor y ejecútalo con pre-commit."
 
 Uses el editor que uses, instala djLint donde el editor pueda encontrarlo, idealmente en el entorno virtual del proyecto, e inicia el editor desde ahí o indícale el `djlint` de ese entorno. Así el editor ejecuta la versión que fija tu proyecto, con los mismos resultados que tu hook de pre-commit o tu CI.
 
+Si el proyecto instala djLint con [npm](/es/docs/getting-started/#instalacion), su comando es `node_modules/.bin/djlint` dentro del proyecto, o `node_modules\.bin\djlint.cmd` en Windows. Donde un editor de los de abajo ejecuta `djlint`, dale esa ruta. Las extensiones de VS Code y Zed lo encuentran solas.
+
 ## Visual Studio Code
 
 Instala la [extensión de djLint](https://marketplace.visualstudio.com/items?itemName=monosans.djlint) desde Visual Studio Marketplace. Cursor, Windsurf, VSCodium y otros editores basados en VS Code instalan [la misma extensión desde Open VSX](https://open-vsx.org/extension/monosans/djlint). Busca djLint en tu entorno, recurre a uno incluido si no lo encuentra y usa el servidor de lenguaje cuando tu djLint lo tiene.
@@ -15,7 +17,7 @@ Su [README](https://github.com/djlint/djlint-vscode#readme) describe sus ajustes
 
 La [extensión de djLint](https://github.com/djlint/djlint-zed) ejecuta el [servidor de lenguaje](#servidor-de-lenguaje) en HTML y en los lenguajes de las extensiones de plantillas, como Django, Jinja y Twig. Para instalarla, abre la paleta de comandos (`cmd-shift-p` en macOS, `ctrl-shift-p` en el resto), ejecuta **zed: extensions**, busca djLint y haz clic en **Install**.
 
-Necesita djLint 1.49 o posterior en el PATH, o [uv](https://docs.astral.sh/uv/), que ejecuta djLint sin instalarlo. Su [README](https://github.com/djlint/djlint-zed#readme) explica cómo convertirla en el formateador de un lenguaje y cuáles son sus ajustes.
+Necesita djLint 1.49 o posterior en el PATH o instalado en el proyecto con npm, o [uv](https://docs.astral.sh/uv/), que ejecuta djLint sin instalarlo. Su [README](https://github.com/djlint/djlint-zed#readme) explica cómo convertirla en el formateador de un lenguaje y cuáles son sus ajustes.
 
 ## Neovim
 
@@ -32,15 +34,7 @@ vim.filetype.add({
 
 ### Cliente LSP integrado (recomendado)
 
-Neovim 0.11 o posterior puede comunicarse directamente con el [servidor de lenguaje](#servidor-de-lenguaje) de djLint, sin ningún plugin. Así obtienes los problemas mientras escribes, con los rangos subrayados, y `vim.lsp.buf.format()` para formatear.
-
-[nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) posterior a v2.12.0 incluye su configuración, así que con él basta una línea:
-
-```lua
-vim.lsp.enable("djlint")
-```
-
-Sin él, o con una versión anterior, define la configuración tú mismo:
+Neovim 0.11 o posterior puede comunicarse directamente con el [servidor de lenguaje](#servidor-de-lenguaje) de djLint, sin ningún plugin. Así obtienes los problemas mientras escribes, con los rangos subrayados, y `vim.lsp.buf.format()` para formatear:
 
 ```lua
 vim.lsp.config("djlint", {

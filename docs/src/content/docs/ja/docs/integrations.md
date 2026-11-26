@@ -5,6 +5,8 @@ description: "エディターで djLint を使い、pre-commit で実行しま�
 
 どのエディターを使う場合も、djLint はエディターが見つけられる場所、できればプロジェクトの仮想環境にインストールし、その環境からエディターを起動するか、その環境の `djlint` をエディターに指定してください。そうすれば、エディターはプロジェクトで固定したバージョンを実行し、pre-commit フックや CI と同じ結果が得られます。
 
+プロジェクトで djLint を [npm](/ja/docs/getting-started/#インストール) でインストールしている場合、コマンドはプロジェクト内の `node_modules/.bin/djlint`（Windows では `node_modules\.bin\djlint.cmd`）です。以下のエディターで `djlint` を実行する箇所には、このパスを指定してください。VS Code と Zed の拡張機能は自動で見つけます。
+
 ## Visual Studio Code
 
 Visual Studio Marketplace から [djLint 拡張機能](https://marketplace.visualstudio.com/items?itemName=monosans.djlint)をインストールしてください。Cursor、Windsurf、VSCodium など VS Code ベースのエディターでは、[同じ拡張機能を Open VSX から](https://open-vsx.org/extension/monosans/djlint)インストールします。この拡張機能は環境内の djLint を見つけ、見つからなければ同梱の djLint を使い、djLint が言語サーバーに対応していればそれを使います。
@@ -15,7 +17,7 @@ Visual Studio Marketplace から [djLint 拡張機能](https://marketplace.visua
 
 [djLint 拡張機能](https://github.com/djlint/djlint-zed)は、HTML と、Django、Jinja、Twig などのテンプレート拡張機能の言語で[言語サーバー](#言語サーバー)を実行します。インストールするには、コマンドパレット（macOS では `cmd-shift-p`、それ以外では `ctrl-shift-p`）を開いて **zed: extensions** を実行し、djLint を検索して **Install** をクリックします。
 
-PATH 上の djLint 1.49 以降か、djLint をインストールせずに実行できる [uv](https://docs.astral.sh/uv/) が必要です。言語のフォーマッターに指定する方法と設定については、[README](https://github.com/djlint/djlint-zed#readme) で説明しています。
+PATH 上またはプロジェクトに npm でインストールした djLint 1.49 以降か、djLint をインストールせずに実行できる [uv](https://docs.astral.sh/uv/) が必要です。言語のフォーマッターに指定する方法と設定については、[README](https://github.com/djlint/djlint-zed#readme) で説明しています。
 
 ## Neovim
 
@@ -32,15 +34,7 @@ vim.filetype.add({
 
 ### 組み込みの LSP クライアント（推奨）
 
-Neovim 0.11 以降は、プラグインなしで djLint の[言語サーバー](#言語サーバー)と直接やり取りできます。入力中に検出結果が範囲の下線付きで表示され、`vim.lsp.buf.format()` でフォーマットできます。
-
-v2.12.0 より新しい [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) には設定が含まれているので、導入済みなら 1 行で足ります：
-
-```lua
-vim.lsp.enable("djlint")
-```
-
-nvim-lspconfig を使わない場合や古い版の場合は、設定を自分で定義します：
+Neovim 0.11 以降は、プラグインなしで djLint の[言語サーバー](#言語サーバー)と直接やり取りできます。入力中に検出結果が範囲の下線付きで表示され、`vim.lsp.buf.format()` でフォーマットできます：
 
 ```lua
 vim.lsp.config("djlint", {

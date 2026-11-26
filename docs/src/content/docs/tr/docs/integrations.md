@@ -5,6 +5,8 @@ description: "djLint'i düzenleyicinizde kullanın ve pre-commit ile çalıştı
 
 Hangi düzenleyiciyi kullanırsanız kullanın, djLint'i düzenleyicinin bulabileceği bir yere, tercihen projenin sanal ortamına kurun ve düzenleyiciyi oradan başlatın ya da düzenleyiciyi o ortamdaki `djlint` komutuna yönlendirin. Böylece düzenleyici, projenizin sabitlediği sürümü çalıştırır ve pre-commit kancanızla ya da CI ile aynı sonuçları verir.
 
+Proje djLint'i [npm](/tr/docs/getting-started/#kurulum) ile kuruyorsa komutu projede `node_modules/.bin/djlint`, Windows'ta ise `node_modules\.bin\djlint.cmd` olur. Aşağıdaki düzenleyicilerde `djlint` çalıştırılan yerlerde bu yolu verin. VS Code ve Zed uzantıları onu kendileri bulur.
+
 ## Visual Studio Code
 
 [djLint uzantısını](https://marketplace.visualstudio.com/items?itemName=monosans.djlint) Visual Studio Marketplace'ten kurun. Cursor, Windsurf, VSCodium ve VS Code tabanlı diğer editörler [aynı uzantıyı Open VSX'ten](https://open-vsx.org/extension/monosans/djlint) kurar. Uzantı djLint'i ortamınızda bulur, bulamazsa kendisiyle birlikte gelen sürüme geri döner ve djLint sürümünüzde dil sunucusu varsa onu kullanır.
@@ -15,7 +17,7 @@ Uzantının [README](https://github.com/djlint/djlint-vscode#readme) dosyası, a
 
 [djLint uzantısı](https://github.com/djlint/djlint-zed), [dil sunucusunu](#dil-sunucusu) HTML'de ve Django, Jinja, Twig gibi şablon uzantılarının dillerinde çalıştırır. Kurmak için komut paletini açın (macOS'ta `cmd-shift-p`, diğerlerinde `ctrl-shift-p`), **zed: extensions** komutunu çalıştırın, djLint'i arayın ve **Install**'a tıklayın.
 
-PATH'te djLint 1.49 veya daha yenisi ya da djLint'i kurulum olmadan çalıştıran [uv](https://docs.astral.sh/uv/) gerekir. Uzantının [README](https://github.com/djlint/djlint-zed#readme) dosyası, onu bir dilin biçimlendiricisi olarak nasıl ayarlayacağınızı gösterir ve ayarlarını anlatır.
+PATH'te ya da projede npm ile kurulu djLint 1.49 veya daha yenisi ya da djLint'i kurulum olmadan çalıştıran [uv](https://docs.astral.sh/uv/) gerekir. Uzantının [README](https://github.com/djlint/djlint-zed#readme) dosyası, onu bir dilin biçimlendiricisi olarak nasıl ayarlayacağınızı gösterir ve ayarlarını anlatır.
 
 ## Neovim
 
@@ -32,15 +34,7 @@ vim.filetype.add({
 
 ### Yerleşik LSP istemcisi (önerilen)
 
-Neovim 0.11 ve üzeri, herhangi bir eklenti olmadan djLint'in [dil sunucusuyla](#dil-sunucusu) doğrudan konuşabilir. Bu sayede bulgular, altı çizili aralıklarla birlikte siz yazarken gelir ve biçimlendirme için `vim.lsp.buf.format()` kullanılabilir.
-
-v2.12.0 sonrası [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) yapılandırmasını içerir, bu yüzden onunla tek satır yeterlidir:
-
-```lua
-vim.lsp.enable("djlint")
-```
-
-nvim-lspconfig olmadan ya da eski bir sürümüyle yapılandırmayı kendiniz tanımlayın:
+Neovim 0.11 ve üzeri, herhangi bir eklenti olmadan djLint'in [dil sunucusuyla](#dil-sunucusu) doğrudan konuşabilir. Bu sayede bulgular, altı çizili aralıklarla birlikte siz yazarken gelir ve biçimlendirme için `vim.lsp.buf.format()` kullanılabilir:
 
 ```lua
 vim.lsp.config("djlint", {
